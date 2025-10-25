@@ -2,7 +2,10 @@
 
 A functioning project where I demonstrate how to create an AI automation using Google Script.
 
-This automation analyzes Google Doc content via Gemini LLM and maps data from the document into Google Sheet cells. The script is started via a document menu button in Google Sheet and all the mapping is dynamically changable via another table, so that when anything is changed in the sheets, the end user can change the mapping themselves wihout changing the code.
+This automation is just an example of how you can create a Google Script AI automation that runs by Google without needing a provider or own server.
+It simply reads questions from cells A2-AXX in your Sheet and puts the answers to cells B2-BXX.
+
+This project also uses Deno for better experience.
 
 ## Advantages
 When comparing this to AI automation using server-run Typescript or Make/N8N automations, this solution has many advantages.
@@ -12,6 +15,37 @@ When comparing this to AI automation using server-run Typescript or Make/N8N aut
 
 ### Limitations
 Of course, you have to know how to code, so this limitation still applies for no-code tool users. Also, from javascript perspective, you cannot use async/await functions.
+
+## Instalation and use
+
+1. Install [Deno](https://deno.land/manual/getting_started/installation)
+2. Install dependencies
+```sh
+deno install
+```
+3. Create a Google Sheet
+4. Click on Extentions -> Apps Script
+5. In Project Settings, get the Script ID
+6. In Project Settings, save your GEMINI_API_KEY as Script property
+7. run `deno task login` to login with Clasp
+8. use your Script ID in `clasp.json` file
+9. run `deno task deploy`
+10. In your Google Sheet, add some questions to fields A2-AXX
+11. In your Google Sheet, use the menu item Automation -> Start
+12. Confirm permissions
+13. Enjoy
+
+### Flow
+You can change the code here as you want, you always have to depoy it using `deno task deploy`.
+
+### Capabilities
+You can automate a lot of Google products like this, not only Google Sheets like this, f.e.
+- Gmail
+- Classroom
+- Calendar
+- Docs
+
+Check the (Google Apps Script documentation[https://developers.google.com/apps-script]).
 
 ### Technologies
 
@@ -24,7 +58,7 @@ Of course, you have to know how to code, so this limitation still applies for no
 
 ## To start your own
 
-If you want to create something similar, follow these steps:
+If you want to create a project from scratch, follow these steps:
 Install [Deno](https://deno.land/manual/getting_started/installation)
 Clone [this template](https://github.com/proudust/gas-deno-starter/generate)
 
@@ -42,8 +76,6 @@ Now you have to configure your  **.clasp.json** by adding your Script ID. [What 
 
 And finally, edit your **appsscript.json**. [What is appsscript.json ?](https://developers.google.com/apps-script/concepts/manifests)
 
-### Gemini API key
-Since this project uses Gemini LLM, you have to include your `GEMINI_API_KEY` in a `.env` file.
 
 Whenever you are done with your scripts, you can...
 ### Deploy your scripts
