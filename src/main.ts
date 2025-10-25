@@ -19,11 +19,13 @@ declare let global: {
 global.onOpen = () => {
   SpreadsheetApp.getUi()
     .createMenu("Automation")
-    .addItem("Start", "start")
+    // you can add menu items and map them to global function calls
+    .addItem("Start", "functionCall")
     .addToUi();
 };
 
-global.start = () => {
+// this will run when the menu option is used
+global.functionCall = () => {
   const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = spreadsheet.getActiveSheet();
   const questions = loadCellMappings(sheet);
