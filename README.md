@@ -1,11 +1,11 @@
-# AI Automation that maps Google Docs document data to Google Sheet
+# Google Apps Script AI automation example
 
 A functioning project where I demonstrate how to create an AI automation using Google Script.
 
 This automation is just an example of how you can create a Google Script AI automation that runs by Google without needing a provider or own server.
 It simply reads questions from cells A2-AXX in your Sheet and puts the answers to cells B2-BXX.
 
-This project also uses Deno for better experience.
+This project also uses (Deno runtime)[https://deno.com/] for better experience.
 
 ## Advantages
 When comparing this to AI automation using server-run Typescript or Make/N8N automations, this solution has many advantages.
